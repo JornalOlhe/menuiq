@@ -315,7 +315,7 @@ items: [
 },
 contact: {
 eyebrow: "Contato", title: "Vamos colocar o seu cardápio no ar?",
-lead: "Conte sobre o seu negócio. A MenuIQ responde no direct do Instagram e mostra um exemplo do seu cardápio, sem compromisso.",
+lead: "Conte sobre o seu negócio. A MenuIQ responde no WhatsApp ou no direct do Instagram e mostra um exemplo do seu cardápio, sem compromisso.",
 steps: [
 ["01","Você chama","Nome do negócio e tipo de comida que vende."],
 ["02","Exemplo grátis","Mostramos como o seu cardápio ficaria."],
@@ -323,9 +323,9 @@ steps: [
 ],
 cards: [
 { icon: "at", label: "Instagram", value: "@menuiq.app", href: "https://www.instagram.com/menuiq.app/" },
-{ icon: "pin", label: "Atendimento", value: "Todo o Brasil · online" }
+{ icon: "phone", label: "WhatsApp", value: "+55 (19) 99826-5589", href: "https://wa.me/5519998265589" }, { icon: "pin", label: "Atendimento", value: "Todo o Brasil · online" }
 ],
-sendTo: "https://www.instagram.com/menuiq.app/",
+sendTo: "https://wa.me/5519998265589",
 form: {
 eyebrow: "Quero meu cardápio", title: "Fale sobre o seu negócio", hint: "Leva menos de 2 minutos.",
 labels: { name: "Nome", phone: "Telefone / WhatsApp", email: "E-mail", type: "Tipo de negócio", message: "Mensagem" },
@@ -334,7 +334,7 @@ select: "Selecione",
 types: [["lanchonete","Lanchonete / hamburgueria"],["pizzaria","Pizzaria"],["restaurante","Restaurante / marmitaria"],["outro","Outro"]],
 submit: "Enviar solicitação",
 note: "Seus dados são usados apenas para este atendimento.",
-okTitle: "Mensagem pronta e copiada.", okText: "Abrimos o Instagram da MenuIQ: cole a mensagem no Direct para enviar.",
+okTitle: "Mensagem pronta e copiada.", okText: "Abrimos o WhatsApp da MenuIQ com a sua mensagem pronta: é só enviar.",
 intro: "Olá, MenuIQ!",
 errors: { name: "Informe seu nome.", phone: "Informe um telefone válido.", email: "Informe um e-mail válido.", type: "Selecione o tipo de negócio.", message: "Conte um pouco mais sobre o seu negócio." }
 }
@@ -558,7 +558,7 @@ if (!valid) return;
 const typeLabel = (f.types.find(t => t[0] === data.type) || [])[1] || data.type;
 const text = `${f.intro} ${f.labels.name}: ${data.name}.\n${f.labels.type}: ${typeLabel}\n${f.labels.phone}: ${data.phone}\n${f.labels.email}: ${data.email}\n\n${data.message}`;
 try { await navigator.clipboard.writeText(text); } catch {}
-if (DATA.contact.sendTo) open(DATA.contact.sendTo, "_blank", "noopener");
+if (DATA.contact.sendTo) open(DATA.contact.sendTo + "?text=" + encodeURIComponent(text), "_blank", "noopener");
 ok.innerHTML = `<div class="ok panel-in" role="status">${icon("check")}<span><strong>${esc(f.okTitle)}</strong>${esc(f.okText)}</span></div>`; form.reset();
 });
 }
